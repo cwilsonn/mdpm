@@ -194,7 +194,7 @@ const actions = computed(() => [
         :task="task!"
         @close="() => { showEdit = false; refresh() }"
       />
-      <AppConfirmDialog
+      <AppDialogConfirm
         :open="showDeleteConfirm"
         title="Delete task?"
         message="This cannot be undone."

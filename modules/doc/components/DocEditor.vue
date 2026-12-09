@@ -214,7 +214,7 @@ const actions = computed(() => [
     </div>
 
     <template #overlays>
-      <AppConfirmDialog
+      <AppDialogConfirm
         :open="showDeleteConfirm"
         title="Delete doc?"
         message="This cannot be undone."

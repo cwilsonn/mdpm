@@ -375,7 +375,7 @@ const actions = [
         :project="project"
         @close="() => { showEditProject = false; refreshProject() }"
       />
-      <AppConfirmDialog
+      <AppDialogConfirm
         :open="!!taskToDelete"
         title="Delete task?"
         message="This cannot be undone."

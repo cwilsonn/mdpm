@@ -389,7 +389,7 @@ async function executeDelete() {
         @close="editingProject = null"
         @saved="() => { editingProject = null; refresh() }"
       />
-      <AppConfirmDialog
+      <AppDialogConfirm
         :open="!!deletingProject"
         title="Delete project?"
         :message="deletingProjectTaskCounts?.total
@@ -417,7 +417,7 @@ async function executeDelete() {
             </div>
           </div>
         </div>
-      </AppConfirmDialog>
+      </AppDialogConfirm>
     </template>
   </AppPageBase>
 </template>
