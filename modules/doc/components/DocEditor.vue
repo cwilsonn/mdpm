@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PageBreadcrumbItem, PageTab } from '../../_core/components/AppPageBase.vue'
+import type { PageBreadcrumbItem, PageTab } from '@cwdev/pkg-nuxt-app-ui/modules/_core/app/types/page'
 
 const props = defineProps<{
   saveUrl: string
@@ -142,13 +142,17 @@ async function toggleArchive() {
 
 useHead(() => ({ title: title.value || props.fallbackTitle }))
 
-const mobileActions = computed(() => [
+const actions = computed(() => [
   {
-    label: archivedAt.value ? 'Unarchive doc' : 'Archive doc',
+    label: archivedAt.value ? 'Unarchive' : 'Archive',
     icon: archivedAt.value ? 'i-lucide-archive-restore' : 'i-lucide-archive',
+    color: 'neutral' as const,
+    variant: 'ghost' as const,
+    exposed: true,
+    loading: archiving.value,
     onSelect: toggleArchive,
   },
-  { label: 'Delete doc', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => { showDeleteConfirm.value = true } },
+  { label: 'Delete', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => { showDeleteConfirm.value = true } },
 ])
 </script>
 
@@ -157,28 +161,9 @@ const mobileActions = computed(() => [
     :breadcrumb="breadcrumb"
     :back-to="backTo"
     :tabs="tabs"
-    :mobile-actions="mobileActions"
+    :actions="actions"
   >
-    <template #actions>
-      <UButton
-        :label="archivedAt ? 'Unarchive' : 'Archive'"
-        :icon="archivedAt ? 'i-lucide-archive-restore' : 'i-lucide-archive'"
-        color="neutral"
-        variant="ghost"
-        size="sm"
-        :loading="archiving"
-        @click="toggleArchive"
-      />
-      <UButton
-        icon="i-lucide-trash-2"
-        color="error"
-        variant="ghost"
-        size="sm"
-        aria-label="Delete doc"
-        @click="() => { showDeleteConfirm = true }"
-      />
-    </template>
-    <template #right>
+    <template #status>
       <div class="flex items-center gap-1.5 text-xs text-muted">
         <AppSaveStatus
           :saving="saving"

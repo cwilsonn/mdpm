@@ -127,7 +127,8 @@ test('overlay: project form', async ({ page }) => {
 test('overlay: confirm dialog', async ({ page }) => {
   desktopOnly()
   await visit(page, '/projects/alpha/tasks/fix-login-bug')
-  await page.getByRole('button', { name: 'Delete task' }).click()
+  await page.getByRole('button', { name: 'More actions' }).click()
+  await page.getByRole('menuitem', { name: 'Delete' }).click()
   await page.getByRole('dialog', { name: 'Delete task?' }).waitFor()
   await scan(page, 'confirm-dialog', '[role="dialog"]')
 })

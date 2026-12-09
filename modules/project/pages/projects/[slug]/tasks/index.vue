@@ -191,18 +191,16 @@ const tabs = computed(() => [
   { label: 'Docs', icon: 'i-lucide-book-open', to: `/projects/${slug.value}/docs` },
 ])
 
-const mobileActions = computed(() => [
-  taskView.value !== 'kanban'
-    ? { label: 'Kanban view', icon: 'i-lucide-kanban', onSelect: () => { taskView.value = 'kanban' } }
-    : { label: 'List view', icon: 'i-lucide-list', onSelect: () => { taskView.value = 'list' } },
-  { label: 'New Task', icon: 'i-lucide-plus', onSelect: () => openCreateTask() },
-  { label: 'Edit Project', icon: 'i-lucide-pencil', onSelect: () => { showEditProject.value = true } },
-])
+const actions = [
+  { label: 'Edit Project', icon: 'i-lucide-pencil', color: 'neutral' as const, variant: 'outline' as const, exposed: true, onSelect: () => { showEditProject.value = true } },
+  { label: 'New Task', icon: 'i-lucide-plus', color: 'primary' as const, variant: 'solid' as const, exposed: true, onSelect: () => openCreateTask() },
+]
 </script>
 
 <template>
-  <AppPageBase :breadcrumb="breadcrumb" :tabs="tabs" :mobile-actions="mobileActions" full-height>
-    <template #actions>
+  <AppPageBase :breadcrumb="breadcrumb" :tabs="tabs" :actions="actions">
+    <!-- The view switch is not an action: it stays visible at every breakpoint. -->
+    <template #status>
       <USkeleton v-if="!mounted" class="h-8 w-[5.5rem] rounded-md shrink-0" />
       <div v-else class="flex rounded-md border border-default overflow-hidden shrink-0">
         <UButton
@@ -228,20 +226,6 @@ const mobileActions = computed(() => [
           @click="taskView = 'list'"
         />
       </div>
-      <UButton
-        label="Edit Project"
-        icon="i-lucide-pencil"
-        color="neutral"
-        variant="outline"
-        size="sm"
-        @click="showEditProject = true"
-      />
-      <UButton
-        label="New Task"
-        icon="i-lucide-plus"
-        size="sm"
-        @click="openCreateTask()"
-      />
     </template>
 
     <div class="flex flex-col h-full space-y-3">
