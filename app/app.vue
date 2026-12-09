@@ -1,4 +1,6 @@
 <script setup lang="ts">
+usePaletteSearch()
+
 // Sidebar navigation: fixed entries plus every project, so it is fetched (the package's menu renders it).
 const { data: projects } = await useAsyncData('sidebar-projects', () =>
   $fetch<Project[]>('/api/projects').then(list => [...list].sort((a, b) => a.title.localeCompare(b.title))),
