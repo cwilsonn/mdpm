@@ -66,11 +66,11 @@ const breadcrumb = computed(() => [
   { label: task.value?.title ?? taskSlug.value },
 ])
 
-const mobileActions = computed(() => [
+const actions = computed(() => [
   task.value?.status !== 'done'
-    ? { label: 'Complete', icon: 'i-lucide-check-circle', color: 'success' as const, onSelect: () => setStatus('done') }
-    : { label: 'Re-open', icon: 'i-lucide-rotate-ccw', color: 'neutral' as const, onSelect: () => setStatus('todo') },
-  { label: 'Edit', icon: 'i-lucide-pencil', onSelect: () => { showEdit.value = true } },
+    ? { label: 'Complete', icon: 'i-lucide-check-circle', color: 'success' as const, variant: 'outline' as const, exposed: true, loading: toggling.value, onSelect: () => setStatus('done') }
+    : { label: 'Re-open', icon: 'i-lucide-rotate-ccw', color: 'neutral' as const, variant: 'outline' as const, exposed: true, loading: toggling.value, onSelect: () => setStatus('todo') },
+  { label: 'Edit', icon: 'i-lucide-pencil', color: 'neutral' as const, variant: 'outline' as const, exposed: true, onSelect: () => { showEdit.value = true } },
   { label: 'Delete', icon: 'i-lucide-trash-2', color: 'error' as const, onSelect: () => { showDeleteConfirm.value = true } },
 ])
 </script>
@@ -79,47 +79,8 @@ const mobileActions = computed(() => [
   <AppPageBase
     :breadcrumb="breadcrumb"
     :back-to="`/projects/${projectSlug}`"
-    :mobile-actions="mobileActions"
+    :actions="actions"
   >
-    <template #actions>
-      <UButton
-        v-if="task!.status !== 'done'"
-        label="Complete"
-        icon="i-lucide-check-circle"
-        color="success"
-        variant="outline"
-        size="sm"
-        :loading="toggling"
-        @click="setStatus('done')"
-      />
-      <UButton
-        v-else
-        label="Re-open"
-        icon="i-lucide-rotate-ccw"
-        color="neutral"
-        variant="outline"
-        size="sm"
-        :loading="toggling"
-        @click="setStatus('todo')"
-      />
-      <UButton
-        label="Edit"
-        icon="i-lucide-pencil"
-        color="neutral"
-        variant="outline"
-        size="sm"
-        @click="showEdit = true"
-      />
-      <UButton
-        icon="i-lucide-trash-2"
-        color="error"
-        variant="ghost"
-        size="sm"
-        aria-label="Delete task"
-        @click="showDeleteConfirm = true"
-      />
-    </template>
-
     <div class="overflow-y-auto flex-1 min-h-0">
     <div class="max-w-5xl mx-auto space-y-6 p-4 sm:p-6">
       <div class="space-y-3">

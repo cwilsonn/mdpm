@@ -36,23 +36,13 @@ const tabs = computed(() => [
   { label: 'Docs', icon: DOC_ICON, to: `/projects/${slug.value}/docs` },
 ])
 
-const mobileActions = [
-  { label: 'New Doc', icon: 'i-lucide-plus', onSelect: createBlankDoc },
-]
+const actions = computed(() => [
+  { label: 'New Doc', icon: 'i-lucide-plus', loading: creating.value, onSelect: createBlankDoc },
+])
 </script>
 
 <template>
-  <AppPageBase :breadcrumb="breadcrumb" :tabs="tabs" :mobile-actions="mobileActions">
-    <template #actions>
-      <UButton
-        label="New Doc"
-        icon="i-lucide-plus"
-        size="sm"
-        :loading="creating"
-        @click="createBlankDoc"
-      />
-    </template>
-
+  <AppPageBase :breadcrumb="breadcrumb" :tabs="tabs" :actions="actions">
     <div class="flex flex-col h-full space-y-3">
       <ProjectMetaBar :project="project" class="shrink-0" />
 
