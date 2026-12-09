@@ -1,5 +1,4 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
+/* Tailwind and @nuxt/ui come from the @cwdev/pkg-nuxt-app-ui layer's css entry; importing them again duplicates them. */
 
 /*
  * Scrollbars: invisible until the scroll container is hovered or holds focus, then a thin thumb in

@@ -5,6 +5,9 @@ export default defineNuxtConfig({
     './modules/project',
     './modules/task',
     './modules/doc',
+    // The dashboard frame from @cwdev/pkg-nuxt-app-ui (layout, sidebar, palette, page chrome). Last, so mdpm's own
+    // modules override its components. Only the _core sub-layer: dialogs/split/data are not used here.
+    '@cwdev/pkg-nuxt-app-ui/modules/_core/nuxt.config.ts',
   ],
   modules: ['@nuxt/ui', '@nuxtjs/mdc'],
   // @nuxt/a11y: axe-core hints in the browser console and a Nuxt DevTools tab, dev server only (it is a

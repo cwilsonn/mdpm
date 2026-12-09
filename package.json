@@ -21,6 +21,8 @@
     "test:a11y:run": "playwright test -c tests/a11y/playwright.config.ts"
   },
   "dependencies": {
+    "@cwdev/pkg-nuxt-app-ui": "^0.1.0",
+    "@cwdev/pkg-ts-core": "^0.1.0",
     "@iconify-json/lucide": "^1.2.154",
     "@nuxt/ui": "^4.12.0",
     "@nuxtjs/mdc": "^0.23.3",
